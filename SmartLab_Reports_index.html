@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>SmartLab Reports | Blood Report Maker</title>
+<style>
+:root{--navy:#102b46;--blue:#176b87;--gold:#d7ad58;--bg:#f2f6f9;--ink:#1d2b38;--muted:#647687;--line:#dce5eb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102b46,#176b87);color:#fff;padding:22px 16px}
+.top{max-width:1120px;margin:auto;display:flex;align-items:center;gap:13px}
+.logo{width:46px;height:46px;border:1px solid #ffffff65;border-radius:13px;display:grid;place-items:center;font-size:25px}
+header h1{font-size:23px;margin:0 0 4px}header p{font-size:12px;margin:0;color:#dceaf0}
+.wrap{max-width:1120px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 7px 24px #18384b0a}
+h2{font-size:17px;margin:0 0 14px;color:var(--navy)}h3{font-size:14px;margin:18px 0 10px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.wide{grid-column:1/-1}
+label{display:block;font-size:11px;font-weight:700;color:#43576a;margin:0 0 5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd7df;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;min-width:0}
+input:focus,select:focus{outline:2px solid #9bc9d9;border-color:var(--blue)}
+.btn{border:0;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+.btn.gold{background:var(--gold);color:#172b3b}.btn.soft{background:#eaf2f6;color:var(--navy)}.btn.red{background:#fff0ef;color:#a23a34}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.tabs button{border:1px solid var(--line);background:#f6f9fb;color:#375064;border-radius:20px;padding:7px 10px;font-size:11px;cursor:pointer}
+.tabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:11px}th{background:#edf3f6;color:#29445a;text-align:left}th,td{padding:7px 6px;border-bottom:1px solid #e5ebef;vertical-align:middle}
+#entryTable input{padding:7px 6px;font-size:11px;min-width:58px}.remove{border:0;background:#fff0ef;color:#a23a34;border-radius:6px;padding:6px 8px;cursor:pointer}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}
+.previewHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.previewHead h2{margin:0}.tag{font-size:10px;font-weight:800;letter-spacing:.7px;color:#a13c36;background:#fff0ef;padding:6px 8px;border-radius:20px}
+.report{position:relative;border:1px solid #d5dfe6;padding:22px;min-height:590px;background:white;overflow:hidden}
+.report:before{content:"DEMO • NOT VALID";position:absolute;top:45%;left:3%;font-size:39px;font-weight:900;letter-spacing:2px;color:#b72e2e17;transform:rotate(-27deg);white-space:nowrap;pointer-events:none}
+.labhead{text-align:center;border-bottom:3px solid var(--gold);padding-bottom:13px;margin-bottom:14px}
+.labhead h2{font-size:21px;margin:0 0 5px}.labhead p{font-size:9px;letter-spacing:1.4px;color:#6a7a88;margin:0}
+.reportMeta{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0 17px;font-size:10px}
+.reportMeta div{background:#f5f8fa;padding:7px;border-radius:4px;overflow-wrap:anywhere}
+.report table{font-size:10px}.report th,.report td{padding:9px 7px}.report .notice{font-size:9px;line-height:1.5;color:#8e3430;background:#fff8f7;border:1px solid #efcfcc;padding:9px;margin-top:17px}
+.sign{display:flex;justify-content:space-between;gap:12px;margin-top:35px;font-size:9px;color:#536474}
+.empty{text-align:center;color:#788997;padding:22px 5px}
+.footer{text-align:center;font-size:10px;color:#738392;padding:0 14px 22px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.report{min-height:520px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.report{padding:14px}.report:before{font-size:29px}.reportMeta{grid-template-columns:1fr 1fr}}
+@media print{
+ body{background:#fff}.no-print,header,.formCard,.footer{display:none!important}.wrap{display:block;margin:0;padding:0;max-width:none}.previewCard{border:0;box-shadow:none;padding:0}.previewHead{display:none}.report{border:0;padding:9mm;min-height:0}.report:before{font-size:34px}@page{size:A4;margin:9mm}
+}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">✚</div><div><h1>SmartLab Reports</h1><p>Blood Test Report Maker · Educational Demo</p></div></div></header>
+<main class="wrap">
+<section class="card formCard">
+<h2>1. Patient Information</h2>
+<div class="grid">
+<div class="field"><label for="patient">Patient Full Name *</label><input id="patient" placeholder="Enter patient name"></div>
+<div class="field"><label for="patientId">Patient ID</label><input id="patientId" placeholder="e.g. DEMO-001"></div>
+<div class="field"><label for="age">Age *</label><input id="age" type="number" min="0" max="120" placeholder="Age in years"></div>
+<div class="field"><label for="gender">Gender *</label><select id="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="field"><label for="sampleDate">Sample / Test Date *</label><input id="sampleDate" type="date"></div>
+<div class="field"><label for="refBy">Referred By</label><input id="refBy" placeholder="Doctor name (optional)"></div>
+<div class="field wide"><label for="labName">Laboratory / Institute Name</label><input id="labName" value="SMARTLAB REPORTS — DEMO"></div>
+</div>
+<h3>2. Select Test Panel</h3>
+<div class="tabs no-print" id="panelTabs">
+<button class="active" data-panel="CBC">CBC</button><button data-panel="LFT">LFT</button><button data-panel="KFT">KFT</button><button data-panel="Lipid Profile">Lipid Profile</button><button data-panel="Thyroid">Thyroid</button><button data-panel="Blood Sugar">Blood Sugar</button><button data-panel="Custom">Custom</button>
+</div>
+<p class="hint">Choose a panel to add its test names. Enter only results from your actual lab exercise/source. Reference ranges vary by lab, method, age and sex—enter the range supplied by your instructor or authorized laboratory.</p>
+<table id="entryTable">
+<thead><tr><th>Test Name</th><th>Result</th><th>Unit</th><th>Reference Range</th><th></th></tr></thead>
+<tbody id="entryRows"></tbody>
+</table>
+<div class="btnrow no-print">
+<button class="btn soft" id="addTest">+ Add Custom Test</button>
+<button class="btn soft" id="clearTests">Clear Tests</button>
+</div>
+<div class="btnrow no-print">
+<button class="btn gold" id="generate">Generate Report</button>
+<button class="btn soft" id="reset">Reset Form</button>
+</div>
+<p class="hint">Demo tool: entered information stays in this browser page only and is not uploaded to a server. Do not enter real patient-identifying or confidential medical data.</p>
+</section>
+<section class="card previewCard">
+<div class="previewHead"><h2>3. Report Preview</h2><span class="tag">DEMO ONLY</span></div>
+<div class="report" id="report">
+<div class="labhead"><h2 id="outLab">SMARTLAB REPORTS — DEMO</h2><p>LABORATORY REPORT · EDUCATIONAL SAMPLE</p></div>
+<div class="reportMeta">
+<div><b>Patient Name:</b> <span id="outPatient">—</span></div><div><b>Patient ID:</b> <span id="outId">—</span></div>
+<div><b>Age / Gender:</b> <span id="outAge">—</span> / <span id="outGender">—</span></div><div><b>Test Date:</b> <span id="outDate">—</span></div>
+<div style="grid-column:1/-1"><b>Referred By:</b> <span id="outRef">—</span></div>
+</div>
+<table><thead><tr><th>Investigation</th><th>Result</th><th>Unit</th><th>Reference Range</th></tr></thead><tbody id="outRows"><tr><td colspan="4" class="empty">Complete the form and select “Generate Report”.</td></tr></tbody></table>
+<div class="notice"><b>DEMONSTRATION / UNVERIFIED REPORT — NOT FOR CLINICAL USE</b><br>This document is generated by an educational demo tool. It is not a diagnostic report, medical advice, or a substitute for testing and professional interpretation. Do not submit or use it for treatment, insurance, employment, hospital, or other official purposes. A real laboratory report must be issued and verified by an appropriately authorized laboratory professional using validated results and applicable quality procedures.</div>
+<div class="sign"><span>Generated by SmartLab Reports Demo</span><span>Verified by: Not applicable</span></div>
+</div>
+<div class="btnrow no-print"><button class="btn" id="print">Print / Save as PDF</button></div>
+</section>
+</main>
+<div class="footer">SmartLab Reports · Free educational prototype · No patient data storage</div>
+<script>
+const $=id=>document.getElementById(id);
+const panels={
+"CBC":["Hemoglobin","RBC Count","WBC Count","Platelet Count","Hematocrit (PCV)","MCV","MCH","MCHC"],
+"LFT":["Total Bilirubin","Direct Bilirubin","Indirect Bilirubin","AST (SGOT)","ALT (SGPT)","Alkaline Phosphatase","Total Protein","Albumin"],
+"KFT":["Blood Urea","Serum Creatinine","Uric Acid","Sodium","Potassium","Chloride"],
+"Lipid Profile":["Total Cholesterol","Triglycerides","HDL Cholesterol","LDL Cholesterol","VLDL Cholesterol"],
+"Thyroid":["T3","T4","TSH"],
+"Blood Sugar":["Fasting Blood Glucose","Post-Prandial Blood Glucose","Random Blood Glucose"],
+"Custom":[]
+};
+function addRow(name="",result="",unit="",range=""){
+ const tr=document.createElement("tr");
+ [name,result,unit,range].forEach((v,i)=>{const td=document.createElement("td"),inp=document.createElement("input");inp.value=v;inp.placeholder=["Test name","Result","Unit","Reference range"][i];inp.setAttribute("aria-label",inp.placeholder);td.appendChild(inp);tr.appendChild(td)});
+ const td=document.createElement("td"),b=document.createElement("button");b.className="remove";b.textContent="×";b.title="Remove test";b.onclick=()=>tr.remove();td.appendChild(b);tr.appendChild(td);$("entryRows").appendChild(tr);
+}
+function addPanel(panel){document.querySelectorAll("#panelTabs button").forEach(b=>b.classList.toggle("active",b.dataset.panel===panel));(panels[panel]||[]).forEach(n=>addRow(n))}
+$("panelTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-panel]");if(b)addPanel(b.dataset.panel)});
+$("addTest").onclick=()=>addRow();
+$("clearTests").onclick=()=>{$("entryRows").innerHTML=""};
+function generate(){
+ const name=$("patient").value.trim(),age=$("age").value.trim(),gender=$("gender").value,date=$("sampleDate").value;
+ if(!name||!age||!gender||!date){alert("Please complete Patient Full Name, Age, Gender and Test Date.");return}
+ $("outLab").textContent=$("labName").value.trim()||"SMARTLAB REPORTS — DEMO";
+ $("outPatient").textContent=name;$("outId").textContent=$("patientId").value.trim()||"—";
+ $("outAge").textContent=age;$("outGender").textContent=gender;
+ $("outDate").textContent=new Date(date+"T00:00:00").toLocaleDateString("en-IN");
+ $("outRef").textContent=$("refBy").value.trim()||"—";
+ const out=$("outRows");out.innerHTML="";
+ [...$("entryRows").querySelectorAll("tr")].forEach(tr=>{
+  const vals=[...tr.querySelectorAll("input")].map(i=>i.value.trim());
+  if(vals.some(Boolean)){const row=document.createElement("tr");vals.forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";row.appendChild(td)});out.appendChild(row)}
+ });
+ if(!out.children.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.className="empty";td.textContent="No test results entered.";tr.appendChild(td);out.appendChild(tr)}
+}
+$("generate").onclick=generate;
+$("print").onclick=()=>{generate();if($("patient").value.trim()&&$("age").value.trim()&&$("gender").value&&$("sampleDate").value)window.print()};
+$("reset").onclick=()=>{if(!confirm("Clear all patient details and test results?"))return;["patient","patientId","age","refBy"].forEach(id=>$(id).value="");$("gender").value="";$("sampleDate").value=new Date().toISOString().slice(0,10);$("labName").value="SMARTLAB REPORTS — DEMO";$("entryRows").innerHTML="";$("outRows").innerHTML='<tr><td colspan="4" class="empty">Complete the form and select “Generate Report”.</td></tr>';["outPatient","outId","outAge","outGender","outDate","outRef"].forEach(id=>$(id).textContent="—");$("outLab").textContent=$("labName").value;addPanel("CBC")};
+$("sampleDate").value=new Date().toISOString().slice(0,10);addPanel("CBC");
+</script>
+</body>
+</html>
